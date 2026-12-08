@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105847-5C83-ZhuCliffordThirdMomentIsotropicAggregateLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be an odd prime, $n\\ge 1$, and $|\\Psi\\rangle$ a unit vector in $\\mathcal H_d^{\\otimes n}$, where $\\mathcal H_d=\\mathbb C^d$ has computational basis indexed by $\\mathbb F_d$. Write $O_3(d)$ for the $3\\times3$ matrices over $\\mathbb F_d$ that preserve $x\\cdot x$ for every $x\\in\\mathbb F_d^3$ and fix the all-ones vector. Define their graphs and the collection of isotropic graphs by\n\n$$\\mathcal T_O=\\{(Oy;y):y\\in\\mathbb F_d^3\\},\\qquad \\mathscr T_{\\mathrm{iso}}=\\{\\mathcal T_O:O\\in O_3(d)\\}.$$\n\nFor each graph $\\mathcal T$, define the operators on the computational basis by\n\n$$r(\\mathcal T)=\\sum_{(x;y)\\in\\mathcal T}|x\\rangle\\langle y|,\\qquad R(\\mathcal T)=r(\\mathcal T)^{\\otimes n}.$$\n\nAfter regrouping tensor factors, $R(\\mathcal T)$ acts on $(\\mathcal H_d^{\\otimes n})^{\\otimes3}$. The aggregate of the trace expectations is\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})=\\sum_{\\mathcal T\\in\\mathscr T_{\\mathrm{iso}}}\\operatorname{tr}\\!\\left[R(\\mathcal T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\nThe final clause of Conjecture 2 asserts that every such state satisfies\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})\\ge 6.$$",
+          "title": "Isotropic aggregate lower bound for qudit Clifford third moments (Zhu–Mao–Yi, Conjecture 2)",
+          "value": "The six permutation graphs contribute one each on every unit state. The conjectured bound asks whether the other isotropic graphs always have a nonnegative combined third-moment contribution."
+        },
+        "zh": {
+          "statement": "设 $d$ 为奇素数，$n\\ge 1$，$|\\Psi\\rangle$ 为 $\\mathcal H_d^{\\otimes n}$ 中的单位向量，其中 $\\mathcal H_d=\\mathbb C^d$ 的计算基由 $\\mathbb F_d$ 标记。令 $O_3(d)$ 为$\\mathbb F_d$ 上保持每个 $x\\in\\mathbb F_d^3$ 的 $x\\cdot x$ 且固定全一向量的$3\\times3$ 矩阵组成的群。定义这些矩阵的图及各向同性图的集合如下。\n\n$$\\mathcal T_O=\\{(Oy;y):y\\in\\mathbb F_d^3\\},\\qquad \\mathscr T_{\\mathrm{iso}}=\\{\\mathcal T_O:O\\in O_3(d)\\}.$$\n\n对每个图 $\\mathcal T$，用计算基定义算符如下。\n\n$$r(\\mathcal T)=\\sum_{(x;y)\\in\\mathcal T}|x\\rangle\\langle y|,\\qquad R(\\mathcal T)=r(\\mathcal T)^{\\otimes n}.$$\n\n重新排列张量因子后，$R(\\mathcal T)$ 作用于 $(\\mathcal H_d^{\\otimes n})^{\\otimes3}$。迹期望的总和如下。\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})=\\sum_{\\mathcal T\\in\\mathscr T_{\\mathrm{iso}}}\\operatorname{tr}\\!\\left[R(\\mathcal T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\n猜想 2 的最后一项断言每个这样的态都满足下式。\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})\\ge 6.$$",
+          "title": "qudit Clifford 轨道三阶矩的各向同性总和下界（Zhu–Mao–Yi 猜想 2）",
+          "value": "对每个归一化态，六个置换矩阵的图各贡献 1。该下界问其余各向同性图的三阶矩贡献之和是否恒为非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Huangjun Zhu",
+          "Chengsi Mao",
+          "Changhao Yi"
+        ],
+        "locator": "arXiv:2410.13575v1, Section VII A, Conjecture 2, equation (147), final clause (p. 30).",
+        "path": "README.md",
+        "prior_credit": "Zhu, Mao, and Yi proposed the bound in Conjecture 2. Their Lemma 20 gives the general lower bound 4(d−1)/(d^n+1) for this aggregate. The pinned TrureTuring refutation constructs a normalized state of two qudits of local dimension five and computes its isotropic aggregate exactly.",
+        "revision": "774a6a2a40677b06ab51fef168e857f0e5a6b7b9",
+        "sha256": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc"
+      },
+      "state": "preparing",
+      "target_digest": "ba62dd3564c8cd86455a8c4e0d235107360570e4f2f33aa4f4fdb00f8d408d0a"
+    }
+  }
 }
