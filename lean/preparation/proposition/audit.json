@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes d = 3 and n = 1. The source uses n in the positive integers.",
+      "clause": "odd-prime-and-unit-state",
+      "conclusion": "The lower bound is required for every pure state in this domain, with arbitrary complex amplitudes.",
+      "definitions": "For prime d, ZMod d is the field F_d. Its n-tuples index the computational basis, and the squared Hilbert norm is the sum of the squared absolute values of all its amplitudes.",
+      "dependencies": "Table I and §III, the computational basis indexed by F_d^n, and §VII A immediately before equation (133).",
+      "hypotheses": "Fact d.Prime and d ≠ 2 specify an odd prime. The hypotheses 0 < n and ∑ x, ‖Psi x‖ ^ 2 = 1 impose a positive number of sites and unit norm.",
+      "nonvacuity": "A computational basis vector has squared norm one at every permitted d and n.",
+      "quantifiers": "Every odd prime local dimension d, every positive number n of qudits, and every normalized complex amplitude function are allowed.",
+      "scope_and_credit": "Huangjun Zhu, Chengsi Mao and Changhao Yi specify this domain in the 2024 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The six permutation graphs are included at every odd prime. The paper gives no defect subspaces for d congruent to 2 modulo 3.",
+      "clause": "isotropic-graphs",
+      "conclusion": "The sum ranges over the isotropic part of the stochastic Lagrangian subspaces.",
+      "definitions": "The graph is the range of y ↦ (Oy,y). The Finset image collects exactly those graphs. The second projection recovers y, so each graph determines its matrix.",
+      "dependencies": "The matrix conditions and graph orientation are given in §III C.2 and equation (43). The collection is given in §IV C, equations (68)–(69).",
+      "hypotheses": "At odd prime d, polarization of x·x yields orthogonality, and the second condition is stochasticity.",
+      "nonvacuity": "The identity matrix satisfies both defining conditions and gives the diagonal graph.",
+      "quantifiers": "Take the graph of every 3×3 matrix preserving the standard quadratic form at every vector and fixing the all-ones vector.",
+      "scope_and_credit": "The 2024 paper specifies the isotropic graph set for the last inequality. Its broader set Σ(d) also includes defect subspaces when d = 3 or d is 1 modulo 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, R(T) reduces to the single membership matrix r(T).",
+      "clause": "third-moment-expectation",
+      "conclusion": "The trace of the matrix product is the expectation κ(Ψ,T) of equation (135).",
+      "definitions": "Each matrix entry of R(T) is the product across sites of the indicator of the corresponding local ordered pair in T. The cube of the state projector has entry ∏ k, Psi (X k) * star (Psi (Y k)).",
+      "dependencies": "Equation (36) defines r and R. Equation (135) defines κ, and Lemma 20 establishes real-valuedness on the graph collection.",
+      "hypotheses": "Both operators use the computational basis regrouped into three copies of the state. Complex star is conjugation.",
+      "nonvacuity": "The diagonal graph gives the identity operator and has expectation one on a normalized state.",
+      "quantifiers": "For every isotropic graph and each state, form one trace on the triple tensor power of the n-qudit space.",
+      "scope_and_credit": "The trace uses the operator and moment convention of Zhu, Mao and Yi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source proves the d = 3 case and gives the weaker general bound 4(d−1)/(d^n+1) in Lemma 20.",
+      "clause": "isotropic-lower-bound",
+      "conclusion": "The real isotropic aggregate is at least six.",
+      "definitions": "The sum implements κ(Ψ,T_iso,1) in equation (138) without absolute values. ComplexOrder compares the real parts with equal imaginary parts. The aggregate is real by Lemma 20.",
+      "dependencies": "Equations (138) and (147), Lemma 20, and the fixed upstream declarations normalized_psi and kappa_iso for the counterexample.",
+      "hypotheses": "The odd-prime, positive-qudit and pure unit state conditions apply to this one bound.",
+      "nonvacuity": "At d = 5 and n = 2, the normalized TrureTuring witness has aggregate 140241723/24017978, strictly below six.",
+      "quantifiers": "For every permitted d, n and unit Ψ, sum one copy of the trace for each graph in the isotropic collection.",
+      "scope_and_credit": "Zhu, Mao and Yi proposed the final bound in Conjecture 2. TrureTuring subsequently refuted it using two five-level qudits.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2447e87f45d07989440bd743bec490c17c664020a1ab38de120b126ee82bc170",
+  "repository": "lean4human/L4H-20261208-105847-5C83-ZhuCliffordThirdMomentIsotropicAggregateLowerBound",
+  "reviewer_operation": "site-review-goG59mzv-spzY2BhhQZdW5bI5ueWJEQTGicWG1scg8s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target quantify exactly over the odd prime local dimensions, positive qudit counts, and unit vectors used in the final clause of equation (147). The two defining matrix conditions and the graph orientation are those of §III C.2. Equation (68) is realized by the finite image of the graph map. The entrywise product over sites yields equation (36), and the entries of the third tensor power of the state projector yield the trace of equation (135). The finite sum is the raw first aggregate of equation (138). The real-valuedness in Lemma 20 ensures that the complex comparison with six matches the printed lower bound. The manuscript and publication attribute the conjecture to Huangjun Zhu, Chengsi Mao and Changhao Yi and credit the separate fixed TrureTuring refutation.",
+  "source_digest": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc",
+  "target_id": "proposition"
+}

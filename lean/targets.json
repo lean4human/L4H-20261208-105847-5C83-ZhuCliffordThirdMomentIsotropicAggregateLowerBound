@@ -24,6 +24,30 @@
           "value": "对每个归一化态，六个置换矩阵的图各贡献 1。该下界问其余各向同性图的三阶矩贡献之和是否恒为非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The source establishes the d = 3 case. At d = 5, Σ(5) = T_iso by equation (69).",
+        "correspondence": {
+          "conclusion": "The sum of the graph expectations over T_iso is at least six.",
+          "correspondence": "ZMod d is F_d. Fin 3 indexes the copies and Fin n indexes the sites. Regrouping the tensor basis gives the entrywise definitions of both operators. Graph membership uses the orientation (Oy,y). Lemma 20 makes the complex sum real, so ComplexOrder expresses the bound in (147).",
+          "definitions": "Equations (36), (43), (68), (135) and (138) fix the local graph, its tensor representation, the set of graphs, the trace expectation and the ordinary sum.",
+          "hypotheses": "d is an odd prime, n is a positive integer, and Ψ is an arbitrary complex unit vector.",
+          "reviewer": "site-review-goG59mzv-spzY2BhhQZdW5bI5ueWJEQTGicWG1scg8s",
+          "scope": "The last clause sums over T_iso. The pointwise clause and the lower bounds on Σ(d) and T_ns have their own scopes.",
+          "source_statement": "arXiv:2410.13575v1, §VII A, Conjecture 2, equation (147), final inequality on p. 30, κ(Ψ,T_iso) ≥ 6."
+        },
+        "dependencies": "The fixed original PDF and HTML, the listed definitions and Lemma 20, and Mathlib finite matrices, finite fields and ComplexOrder.",
+        "domains": "Odd prime local dimensions, positive qudit counts, and all normalized complex amplitude functions on F_d^n.",
+        "evidence": {
+          "audit_sha256": "c959ae8d03be1900e7c0c796b2b920914e142aaf833ae4968c0e03e693b00be9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2447e87f45d07989440bd743bec490c17c664020a1ab38de120b126ee82bc170"
+        },
+        "nonvacuity": "Each dimension and qudit count admits computational basis states. The d = 5, n = 2 normalized counterexample lies within the full domain.",
+        "preparer": "site-publication-774a6a2a40677b06ab51fef168e857f0e5a6b7b9",
+        "reviewer": "site-review-goG59mzv-spzY2BhhQZdW5bI5ueWJEQTGicWG1scg8s",
+        "source_sha256": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc",
+        "target_digest": "ba62dd3564c8cd86455a8c4e0d235107360570e4f2f33aa4f4fdb00f8d408d0a"
+      },
       "source": {
         "authors": [
           "Huangjun Zhu",
@@ -36,7 +60,7 @@
         "revision": "774a6a2a40677b06ab51fef168e857f0e5a6b7b9",
         "sha256": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba62dd3564c8cd86455a8c4e0d235107360570e4f2f33aa4f4fdb00f8d408d0a"
     }
   }

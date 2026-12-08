@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be an odd prime, $n\\ge 1$, and $|\\Psi\\rangle$ a unit vector",
+      "id": "odd-prime-and-unit-state",
+      "lean_fragment": "∀ (d : ℕ) [Fact d.Prime], d ≠ 2 →\n    ∀ (n : ℕ), 0 < n → ∀ (Psi : (Fin n → ZMod d) → ℂ),\n      ∑ x, ‖Psi x‖ ^ 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathscr T_{\\mathrm{iso}}=\\{\\mathcal T_O:O\\in O_3(d)\\}",
+      "id": "isotropic-graphs",
+      "lean_fragment": "exact (cliffordIsoOrthogonal d).image cliffordIsoGraph",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{tr}\\!\\left[R(\\mathcal T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right]",
+      "id": "third-moment-expectation",
+      "lean_fragment": "(cliffordIsoTensor d n T * cliffordIsoStateCube Psi).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})\\ge 6",
+      "id": "isotropic-lower-bound",
+      "lean_fragment": "(6 : ℂ) ≤ cliffordIsoAggregate d n Psi",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-774a6a2a40677b06ab51fef168e857f0e5a6b7b9",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the last inequality of equation (147) for arbitrary pure states of a positive number of qudits at any odd prime local dimension.",
+      "credit": "Huangjun Zhu, Chengsi Mao, and Changhao Yi, arXiv:2410.13575v1 (2024), §VII A, Conjecture 2, equation (147), p. 30. Lemma 20 establishes real-valuedness and a weaker general lower bound. TrureTuring, commit 319003fd4fb142c40fd66dcc33ac1295944461b1, supplies a machine-checked refutation via normalized_psi and kappa_iso.",
+      "motivation": "The six permutation graphs each contribute one by Proposition 4. The conjecture asks whether the remaining isotropic graph expectations always have nonnegative sum.",
+      "statement": "Let $d$ be an odd prime, $n\\ge 1$, and $|\\Psi\\rangle$ a unit vector in $\\mathcal H_d^{\\otimes n}$, where $\\mathcal H_d=\\mathbb C^d$ has computational basis indexed by $\\mathbb F_d$. Write $O_3(d)$ for the $3\\times3$ matrices over $\\mathbb F_d$ that preserve $x\\cdot x$ for every $x\\in\\mathbb F_d^3$ and fix the all-ones vector. Define their graphs and the collection of isotropic graphs by\n\n$$\\mathcal T_O=\\{(Oy;y):y\\in\\mathbb F_d^3\\},\\qquad \\mathscr T_{\\mathrm{iso}}=\\{\\mathcal T_O:O\\in O_3(d)\\}.$$\n\nFor each graph $\\mathcal T$, define the operators on the computational basis by\n\n$$r(\\mathcal T)=\\sum_{(x;y)\\in\\mathcal T}|x\\rangle\\langle y|,\\qquad R(\\mathcal T)=r(\\mathcal T)^{\\otimes n}.$$\n\nAfter regrouping tensor factors, $R(\\mathcal T)$ acts on $(\\mathcal H_d^{\\otimes n})^{\\otimes3}$. The aggregate of the trace expectations is\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})=\\sum_{\\mathcal T\\in\\mathscr T_{\\mathrm{iso}}}\\operatorname{tr}\\!\\left[R(\\mathcal T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\nThe final clause of Conjecture 2 asserts that every such state satisfies\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})\\ge 6.$$",
+      "title": "Isotropic aggregate lower bound for qudit Clifford third moments (Zhu–Mao–Yi, Conjecture 2)"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化式 (147) 的最后一项，覆盖任意奇素数局部维数、正整数个 qudit 和任意归一化纯态。",
+      "credit": "Huangjun Zhu、Chengsi Mao 和 Changhao Yi 于 2024 年在 arXiv:2410.13575v1 第 VII A 节第 30 页、猜想 2 式 (147) 提出此界。引理 20 证明实值性及较弱的一般下界。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 normalized_psi 和 kappa_iso 给出机器核验的反例。",
+      "motivation": "由命题 4，六个置换图各贡献 1。猜想问其余各向同性图的迹期望总和是否恒为非负。",
+      "statement": "设 $d$ 为奇素数，$n\\ge 1$，$|\\Psi\\rangle$ 为 $\\mathcal H_d^{\\otimes n}$ 中的单位向量，其中 $\\mathcal H_d=\\mathbb C^d$ 的计算基由 $\\mathbb F_d$ 标记。令 $O_3(d)$ 为$\\mathbb F_d$ 上保持每个 $x\\in\\mathbb F_d^3$ 的 $x\\cdot x$ 且固定全一向量的$3\\times3$ 矩阵组成的群。定义这些矩阵的图及各向同性图的集合如下。\n\n$$\\mathcal T_O=\\{(Oy;y):y\\in\\mathbb F_d^3\\},\\qquad \\mathscr T_{\\mathrm{iso}}=\\{\\mathcal T_O:O\\in O_3(d)\\}.$$\n\n对每个图 $\\mathcal T$，用计算基定义算符如下。\n\n$$r(\\mathcal T)=\\sum_{(x;y)\\in\\mathcal T}|x\\rangle\\langle y|,\\qquad R(\\mathcal T)=r(\\mathcal T)^{\\otimes n}.$$\n\n重新排列张量因子后，$R(\\mathcal T)$ 作用于 $(\\mathcal H_d^{\\otimes n})^{\\otimes3}$。迹期望的总和如下。\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})=\\sum_{\\mathcal T\\in\\mathscr T_{\\mathrm{iso}}}\\operatorname{tr}\\!\\left[R(\\mathcal T)(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\n猜想 2 的最后一项断言每个这样的态都满足下式。\n\n$$\\kappa(\\Psi,\\mathscr T_{\\mathrm{iso}})\\ge 6.$$",
+      "title": "qudit Clifford 轨道三阶矩的各向同性总和下界（Zhu–Mao–Yi 猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105847-5C83-ZhuCliffordThirdMomentIsotropicAggregateLowerBound",
+  "review_scope": {
+    "boundary_cases": "The source establishes the d = 3 case. At d = 5, Σ(5) = T_iso by equation (69).",
+    "correspondence": {
+      "conclusion": "The sum of the graph expectations over T_iso is at least six.",
+      "correspondence": "ZMod d is F_d. Fin 3 indexes the copies and Fin n indexes the sites. Regrouping the tensor basis gives the entrywise definitions of both operators. Graph membership uses the orientation (Oy,y). Lemma 20 makes the complex sum real, so ComplexOrder expresses the bound in (147).",
+      "definitions": "Equations (36), (43), (68), (135) and (138) fix the local graph, its tensor representation, the set of graphs, the trace expectation and the ordinary sum.",
+      "hypotheses": "d is an odd prime, n is a positive integer, and Ψ is an arbitrary complex unit vector.",
+      "reviewer": "site-review-goG59mzv-spzY2BhhQZdW5bI5ueWJEQTGicWG1scg8s",
+      "scope": "The last clause sums over T_iso. The pointwise clause and the lower bounds on Σ(d) and T_ns have their own scopes.",
+      "source_statement": "arXiv:2410.13575v1, §VII A, Conjecture 2, equation (147), final inequality on p. 30, κ(Ψ,T_iso) ≥ 6."
+    },
+    "dependencies": "The fixed original PDF and HTML, the listed definitions and Lemma 20, and Mathlib finite matrices, finite fields and ComplexOrder.",
+    "domains": "Odd prime local dimensions, positive qudit counts, and all normalized complex amplitude functions on F_d^n.",
+    "nonvacuity": "Each dimension and qudit count admits computational basis states. The d = 5, n = 2 normalized counterexample lies within the full domain.",
+    "preparer": "site-publication-774a6a2a40677b06ab51fef168e857f0e5a6b7b9",
+    "reviewer": "site-review-goG59mzv-spzY2BhhQZdW5bI5ueWJEQTGicWG1scg8s",
+    "source_sha256": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc",
+    "target_digest": "ba62dd3564c8cd86455a8c4e0d235107360570e4f2f33aa4f4fdb00f8d408d0a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Huangjun Zhu",
+      "Chengsi Mao",
+      "Changhao Yi"
+    ],
+    "locator": "arXiv:2410.13575v1, Section VII A, Conjecture 2, equation (147), final clause (p. 30).",
+    "path": "README.md",
+    "prior_credit": "Zhu, Mao, and Yi proposed the bound in Conjecture 2. Their Lemma 20 gives the general lower bound 4(d−1)/(d^n+1) for this aggregate. The pinned TrureTuring refutation constructs a normalized state of two qudits of local dimension five and computes its isotropic aggregate exactly.",
+    "revision": "774a6a2a40677b06ab51fef168e857f0e5a6b7b9",
+    "sha256": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc"
+  },
+  "source_digest": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc",
+  "sources": {
+    "README.md": {
+      "sha256": "ab233091da448d35b132b96c8262c346f6eb94e2b8398bfaa1bdf2c2a02480bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.NumberTheory.Zsqrtd.GaussianInt\n\nopen Matrix\nopen scoped ComplexOrder\n\nprivate def cliffordIsoGraph {d : ℕ} (O : Matrix (Fin 3) (Fin 3) (ZMod d)) :\n    Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d)) :=\n  LinearMap.range ((Matrix.mulVecLin O).prod LinearMap.id)\n\nprivate noncomputable def cliffordIsoOrthogonal (d : ℕ) [NeZero d] :\n    Finset (Matrix (Fin 3) (Fin 3) (ZMod d)) := by\n  classical\n  exact Finset.univ.filter (fun O =>\n    (∀ x : Fin 3 → ZMod d, (O *ᵥ x) ⬝ᵥ (O *ᵥ x) = x ⬝ᵥ x) ∧\n      O *ᵥ (fun _ => 1) = (fun _ => 1))\n\nprivate noncomputable def cliffordIsoGraphs (d : ℕ) [NeZero d] :\n    Finset (Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) := by\n  classical\n  exact (cliffordIsoOrthogonal d).image cliffordIsoGraph\n\nprivate noncomputable def cliffordIsoTensor (d n : ℕ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) :\n    Matrix (Fin 3 → Fin n → ZMod d) (Fin 3 → Fin n → ZMod d) ℂ := by\n  classical\n  exact fun X Y => ∏ j, if ((fun k => X k j), (fun k => Y k j)) ∈ T then 1 else 0\n\nprivate def cliffordIsoStateCube {d n : ℕ} (Psi : (Fin n → ZMod d) → ℂ) :\n    Matrix (Fin 3 → Fin n → ZMod d) (Fin 3 → Fin n → ZMod d) ℂ :=\n  fun X Y => ∏ k, Psi (X k) * star (Psi (Y k))\n\nprivate noncomputable def cliffordIsoExpectation (d n : ℕ) [NeZero d]\n    (Psi : (Fin n → ZMod d) → ℂ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) : ℂ :=\n  (cliffordIsoTensor d n T * cliffordIsoStateCube Psi).trace\n\nprivate noncomputable def cliffordIsoAggregate (d n : ℕ) [NeZero d]\n    (Psi : (Fin n → ZMod d) → ℂ) : ℂ := by\n  classical\n  exact ∑ T ∈ cliffordIsoGraphs d, cliffordIsoExpectation d n Psi T\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [Fact d.Prime], d ≠ 2 →\n    ∀ (n : ℕ), 0 < n → ∀ (Psi : (Fin n → ZMod d) → ℂ),\n      ∑ x, ‖Psi x‖ ^ 2 = 1 → (6 : ℂ) ≤ cliffordIsoAggregate d n Psi\n",
+    "state": "preparing",
+    "target_digest": "ba62dd3564c8cd86455a8c4e0d235107360570e4f2f33aa4f4fdb00f8d408d0a"
+  },
+  "target_id": "proposition"
+}
